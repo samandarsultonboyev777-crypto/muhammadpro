@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MuhammadPRO portfolio</title>
-<meta name="claude:search" content="MuhammadPRO: grafik dizaynerning animatsiyali portfolio sayti. Kirishda realistik moxli tosh ustidagi yopiq noutbuk ochiladi; sahifada chapda dizaynerning kesilgan surati va shisha (glassmorphism) panellar bor, kamera ekran ichiga kiradi va ekrandagi sahifa uzilishsiz butun oynani egallaydi. 19 ta ish (cover, reels cover, post, mahsulot reklamasi) toifalar bo'yicha saralanadi va kattalashtirib ko'riladi; narxlar va aloqa bo'limlari bor. Qorong'i, o'rmon-yashil uslub, 3D intro, landing page.">
+<meta name="claude:search" content="MuhammadPRO: grafik dizaynerning animatsiyali portfolio sayti. Kirish tugmasi bosilgach ovoz (ambient musiqa, whoosh) bilan realistik moxli tosh ustidagi yopiq noutbuk ochiladi; sahifada chapda dizaynerning kesilgan surati va shisha (glassmorphism) panellar bor, kamera ekran ichiga kiradi va ekrandagi sahifa uzilishsiz butun oynani egallaydi. 19 ta ish (cover, reels cover, post, mahsulot reklamasi) toifalar bo'yicha saralanadi va kattalashtirib ko'riladi; narxlar va aloqa bo'limlari bor. Qorong'i, o'rmon-yashil uslub, 3D intro, landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Outfit:wght@400;500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js-intro');setTimeout(function(){if(!window.__introReady)document.documentElement.classList.remove('js-intro')},9000)</script>
@@ -34,10 +34,34 @@ html{scrollbar-gutter:stable}
 #plate{position:absolute;left:0;top:0;transform-origin:0 0;background:url(plate.jpg) center/100% 100% no-repeat;will-change:transform,opacity;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
 #stage{position:fixed;inset:0;z-index:52;width:100%;height:100%;display:none;pointer-events:none}
 .js-intro #stage,.js-intro #skip{display:block}
+.js-gate #skip{display:none!important}
+#gate{display:none;position:fixed;inset:0;z-index:53;pointer-events:none;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding-bottom:clamp(26px,8vh,84px)}
+.js-gate #gate{display:flex}
+.gate-mark{position:absolute;top:clamp(18px,4vh,34px);font:800 18px var(--display);letter-spacing:-.01em}
+.gate-mark i{font-style:normal;color:var(--moss)}
+#enter{pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:600 17px var(--display);color:var(--mist);padding:14px 44px 12px;border-radius:999px;background:rgba(233,239,233,.1);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 0 rgba(134,171,88,.5),0 18px 50px rgba(0,0,0,.5);animation:pulse 2.4s ease-out infinite}
+#enter span{font:500 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--moss)}
+#enter:hover{background:rgba(233,239,233,.2)}
+#enter-mute{pointer-events:auto;cursor:pointer;background:none;border:0;color:var(--dim);font:500 13px var(--body);text-decoration:underline;text-underline-offset:3px;padding:6px 10px}
+#enter-mute:hover{color:var(--mist)}
+@keyframes pulse{0%{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 0 rgba(134,171,88,.5),0 18px 50px rgba(0,0,0,.5)}100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 26px rgba(134,171,88,0),0 18px 50px rgba(0,0,0,.5)}}
+#snd{position:fixed;left:16px;bottom:16px;z-index:30;font:500 12px var(--body);color:var(--mist);border-radius:999px;padding:8px 14px;cursor:pointer;background:rgba(233,239,233,.07);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.16)}
+#snd[aria-pressed="true"]{color:var(--moss)}
+.js-intro #snd,.js-intro #cur{display:none}
+#cur{position:fixed;left:0;top:0;width:460px;height:460px;border-radius:50%;pointer-events:none;z-index:4;opacity:0;transition:opacity .6s;background:radial-gradient(closest-side,rgba(134,171,88,.13),transparent);mix-blend-mode:screen}
+.hero h1 b{background-size:230% 100%!important;animation:shim 9s ease-in-out infinite alternate}
+@keyframes shim{from{background-position:15% 50%}to{background-position:85% 50%}}
+.work::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.2) 50%,transparent 64%);transform:translateX(-130%);transition:transform .9s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.work:hover::after{transform:translateX(130%)}
+.rv .work,.rv .plan,.rv .sec-head,.rv .contact h2,.rv .contact p,.rv .phone{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv .work:not(.in),.rv .plan:not(.in),.rv .sec-head:not(.in),.rv .contact h2:not(.in),.rv .contact p:not(.in),.rv .phone:not(.in){opacity:0;transform:translateY(28px) scale(.985)}
 #skip{display:none;z-index:53;position:fixed;right:20px;bottom:20px;font:500 13px var(--body);color:var(--mist);background:rgba(233,239,233,.08);border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer}
 #skip:hover{background:rgba(233,239,233,.16)}
 </style>
 <div id="intro" aria-hidden="true"><div id="plate"></div></div><canvas id="stage" aria-hidden="true"></canvas><button id="skip" type="button">O'tkazib yuborish</button>
+<div id="gate"><div class="gate-mark">Muhammad<i>PRO</i></div><button id="enter" type="button">Kirish<span>♪ ovoz bilan</span></button><button id="enter-mute" type="button">Ovozsiz kirish</button></div>
+<div id="cur" aria-hidden="true"></div>
+<button id="snd" type="button" aria-pressed="false">♪ Ovoz o'chiq</button>
 
 <div id="site">
 
@@ -383,6 +407,16 @@ footer{padding:20px 0 28px;font-size:12px}
   for(var j=0;j<7;j++){var mm=new THREE.Mesh(new THREE.PlaneGeometry(9,3.2),new THREE.MeshBasicMaterial({map:ftex,transparent:true,opacity:.13,depthWrite:false,toneMapped:false}));
     mm.userData={x:-7+j*2.3,z:2.6+rnd()*2.5,sp:.12+rnd()*.2,ph:rnd()*6};mm.position.y=-1.5+rnd()*.5;scene.add(mm);mists.push(mm)}
 
+  // Uchib yuruvchi yorug' zarralar
+  var PN=150,pgeo=new THREE.BufferGeometry(),pp=new Float32Array(PN*3),pb=[];
+  for(var pi=0;pi<PN;pi++)pb.push({x:(rnd()-.5)*10,y:-.5+rnd()*3.4,z:-3+rnd()*6.5,ph:rnd()*6.28,sp:.15+rnd()*.35,a:.25+rnd()*.5});
+  pgeo.setAttribute('position',new THREE.BufferAttribute(pp,3));
+  var pts=new THREE.Points(pgeo,new THREE.PointsMaterial({map:soft(64,64,[[0,'rgba(226,250,170,1)'],[.3,'rgba(160,210,110,.5)'],[1,'rgba(134,171,88,0)']]),size:.15,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));
+  scene.add(pts);
+  // Ekran yonganda chaqnash
+  var flare=new THREE.Mesh(new THREE.PlaneGeometry(SW*1.9,SH*1.9),new THREE.MeshBasicMaterial({map:soft(128,128,[[0,'rgba(220,255,225,.9)'],[.45,'rgba(150,210,150,.25)'],[1,'rgba(150,210,150,0)']]),transparent:true,opacity:0,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,toneMapped:false}));
+  flare.position.z=.003;flare.renderOrder=7;screen.add(flare);
+
   // Kamera, fon va sahifa uyg'unligi
   var site=document.getElementById('site'),plate=document.getElementById('plate'),AX=.508,AY=.60,ELEV=22*Math.PI/180,OPEN=-106*Math.PI/180;
   var C=new THREE.Vector3(0,.04,0),pA=new THREE.Vector3(),pEnd=new THREE.Vector3(),tEnd=new THREE.Vector3(),nrm=new THREE.Vector3(),cp=new THREE.Vector3(),ct=new THREE.Vector3(),pr=new THREE.Vector3();
@@ -410,23 +444,26 @@ footer{padding:20px 0 28px;font-size:12px}
   function sstep(a,b,x){x=clamp01((x-a)/(b-a));return x*x*(3-2*x)}
   var HW=[[-.5,.5],[.5,.5],[.5,-.5],[-.5,-.5]],P=[[0,0],[0,0],[0,0],[0,0]],END=5.5;
 
-  function draw(t){
+  function draw(t,ck){
     var open=outC(clamp01((t-.9)/1.9));hinge.rotation.x=OPEN*open;
-    var on=clamp01((t-1.9)/.7);screen.material.color.copy(INK).multiplyScalar(on);spill.material.opacity=on*.2;
+    key.position.x=-5+10*open;
+    var on=clamp01((t-1.9)/.7);screen.material.color.copy(INK).multiplyScalar(on);spill.material.opacity=on*.2+Math.sin(on*Math.PI)*.25;
+    flare.material.opacity=Math.sin(on*Math.PI)*.6;
     var fly=io(clamp01((t-2.9)/(END-2.9))), drift=clamp01(t/2.9);
-    cp.copy(pA).multiplyScalar(1-.035*drift*(2-drift)).lerp(pEnd,fly);
+    cp.copy(pA).multiplyScalar(1-.035*drift*(2-drift)-.006*Math.sin(ck*.5)).lerp(pEnd,fly);
     ct.lerpVectors(C,tEnd,fly);
     camera.position.copy(cp);camera.lookAt(ct);
     camera.setViewOffset(vw,vh,(vw-sw)/2*fly,-offY*(1-fly),vw,vh);
     camera.updateMatrixWorld(true);scene.updateMatrixWorld(true);
     glass.material.opacity=.1*(1-sstep(.3,.9,fly));
-    for(var i=0;i<mists.length;i++){var m=mists[i],u=m.userData;m.position.x=u.x+Math.sin(t*u.sp+u.ph)*1.4;m.position.z=u.z;m.quaternion.copy(camera.quaternion);m.material.opacity=.13*(1-sstep(.2,.7,fly))}
+    for(var i=0;i<mists.length;i++){var m=mists[i],u=m.userData;m.position.x=u.x+Math.sin(ck*u.sp+u.ph)*1.4;m.position.z=u.z;m.quaternion.copy(camera.quaternion);m.material.opacity=.13*(1-sstep(.2,.7,fly))}
+    for(var k2=0;k2<PN;k2++){var b2=pb[k2];pp[k2*3]=b2.x+Math.sin(ck*b2.sp+b2.ph)*.5;pp[k2*3+1]=b2.y+Math.sin(ck*b2.sp*.7+b2.ph*2)*.35+((ck*.03*b2.a)%1)*.6;pp[k2*3+2]=b2.z+Math.cos(ck*b2.sp*.8+b2.ph)*.4}
+    pgeo.attributes.position.needsUpdate=true;pts.material.opacity=(.55+.25*Math.sin(ck*1.3))*(1-sstep(.15,.6,fly));
     pr.copy(C).project(camera);
     var px=(pr.x*.5+.5)*vw,py=(-pr.y*.5+.5)*vh,s=d0/camera.position.distanceTo(C);
     plate.style.transform='translate('+(px-AX*pw*s)+'px,'+(py-AY*ph*s)+'px) scale('+s+')';
     plate.style.opacity=1-sstep(.45,.92,fly);
     plate.style.filter=fly>.02?'blur('+(fly*10/s).toFixed(2)+'px)':'none';
-    // Sahifani ekran to'rtburchagiga aniq joylash
     if(on>0){
       for(var k=0;k<4;k++){pr.set(HW[k][0]*wR,HW[k][1]*hR,0).applyMatrix4(screen.matrixWorld).project(camera);P[k][0]=(pr.x*.5+.5)*vw;P[k][1]=(-pr.y*.5+.5)*vh}
       var x0=P[0][0],y0=P[0][1],x1=P[1][0],y1=P[1][1],x2=P[2][0],y2=P[2][1],x3=P[3][0],y3=P[3][1];
@@ -439,30 +476,87 @@ footer{padding:20px 0 28px;font-size:12px}
     renderer.render(scene,camera);
   }
 
-  var t0=0,running=false,ended=false,raf=0;
+  // Ovoz: brauzer ichida sintez qilinadi (fayl yo'q)
+  var AC=window.AudioContext||window.webkitAudioContext,ac=null,master,padG,padF,sfxG,nbuf,muted=false,sndBtn=document.getElementById('snd');
+  function ramp(p,pts,t0){p.cancelScheduledValues(t0);p.setValueAtTime(pts[0][1],t0+pts[0][0]);for(var i=1;i<pts.length;i++)p.linearRampToValueAtTime(pts[i][1],t0+pts[i][0])}
+  function audioInit(){
+    if(ac||!AC)return!!ac;
+    try{ac=new AC()}catch(e){ac=null;return false}
+    master=ac.createGain();master.gain.value=.9;var comp=ac.createDynamicsCompressor();master.connect(comp);comp.connect(ac.destination);
+    padF=ac.createBiquadFilter();padF.type='lowpass';padF.frequency.value=420;padF.Q.value=.8;
+    padG=ac.createGain();padG.gain.value=0;padF.connect(padG);padG.connect(master);
+    var dl=ac.createDelay(1),fb=ac.createGain(),wet=ac.createGain();dl.delayTime.value=.39;fb.gain.value=.45;wet.gain.value=.5;padG.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(master);
+    [[55,'sine',.5],[110,'sawtooth',.09],[164.81,'sawtooth',.06],[220,'sawtooth',.05],[261.63,'sawtooth',.045],[392,'triangle',.05]].forEach(function(n){[-7,7].forEach(function(c){var o=ac.createOscillator(),g=ac.createGain();o.type=n[1];o.frequency.value=n[0];o.detune.value=c;g.gain.value=n[2];o.connect(g);g.connect(padF);o.start()})});
+    var lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.09;lg.gain.value=150;lfo.connect(lg);lg.connect(padF.frequency);lfo.start();
+    sfxG=ac.createGain();sfxG.connect(master);
+    nbuf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);var nd=nbuf.getChannelData(0);for(var i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+    return true;
+  }
+  function audioIntro(){
+    var t=ac.currentTime+.03;sfxG.gain.cancelScheduledValues(t);sfxG.gain.setValueAtTime(1,t);
+    ramp(padG.gain,[[0,padG.gain.value],[1.8,.15],[5.5,.2],[9.5,.06]],t);
+    ramp(padF.frequency,[[0,420],[.9,420],[2.8,1500],[5.5,2600],[9,600]],t);
+    [880,1318.5].forEach(function(f,i){var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=0;ramp(g.gain,[[1.9,0],[1.94,.09-i*.03],[3.2,0]],t);o.connect(g);g.connect(sfxG);o.start(t+1.9);o.stop(t+3.3)});
+    var n=ac.createBufferSource(),bp=ac.createBiquadFilter(),ng=ac.createGain();n.buffer=nbuf;n.loop=true;bp.type='bandpass';bp.Q.value=1.1;
+    bp.frequency.setValueAtTime(240,t+2.9);bp.frequency.exponentialRampToValueAtTime(5200,t+5.4);ng.gain.value=0;ramp(ng.gain,[[2.9,0],[5.25,.3],[5.65,0]],t);
+    n.connect(bp);bp.connect(ng);ng.connect(sfxG);n.start(t+2.9);n.stop(t+5.8);
+    var s=ac.createOscillator(),sg=ac.createGain();s.frequency.setValueAtTime(96,t+5.42);s.frequency.exponentialRampToValueAtTime(34,t+6.1);sg.gain.value=0;ramp(sg.gain,[[5.42,0],[5.46,.6],[6.4,0]],t);
+    s.connect(sg);sg.connect(sfxG);s.start(t+5.42);s.stop(t+6.5);
+  }
+  function sndLabel(){var on=ac&&!muted;sndBtn.textContent=on?'♪ Ovoz yoniq':'♪ Ovoz o\'chiq';sndBtn.setAttribute('aria-pressed',on?'true':'false')}
+  sndBtn.addEventListener('click',function(){
+    if(!ac){if(audioInit()){muted=false;ramp(padG.gain,[[0,0],[2,.06]],ac.currentTime)}}
+    else{muted=!muted;if(ac.state==='suspended')ac.resume();master.gain.setTargetAtTime(muted?0:.9,ac.currentTime,.08)}
+    sndLabel();
+  });
+
+  // Scroll animatsiyalar va kursor shu'lasi (intro tugagach yoqiladi)
+  var revealed=false;
+  function revealInit(){
+    if(revealed)return;revealed=true;
+    var els=[].slice.call(document.querySelectorAll('.work,.plan,.sec-head,.contact h2,.contact p,.phone')),h=window.innerHeight;
+    els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<h&&r.bottom>0)e.classList.add('in')});
+    root.classList.add('rv');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+    var ob=new IntersectionObserver(function(en){en.forEach(function(x,i){if(x.isIntersecting){x.target.style.transitionDelay=(i%4*70)+'ms';x.target.classList.add('in');ob.unobserve(x.target)}})},{rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(e){if(!e.classList.contains('in'))ob.observe(e)});
+    var cur=document.getElementById('cur');
+    if(cur&&window.matchMedia('(pointer:fine)').matches){var cx=0,cy=0,tx=0,ty=0,go=false;
+      window.addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;if(!go){go=true;cx=tx;cy=ty;cur.style.opacity=1;(function loop(){cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;cur.style.transform='translate('+(cx-230)+'px,'+(cy-230)+'px)';requestAnimationFrame(loop)})()}})}
+  }
+
+  var t0=0,state='off',ended=true,raf=0;
   function frame(now){
-    if(!running)return;
-    if(!t0)t0=now;
-    var t=(now-t0)/1000;
-    if(t>=END){draw(END);finish();return}
-    draw(t);raf=requestAnimationFrame(frame);
+    if(state==='off')return;
+    var ck=now/1000;
+    if(state==='idle'){draw(0,ck)}
+    else{if(!t0)t0=now;var t=(now-t0)/1000;if(t>=END){draw(END,ck);finish();return}draw(t,ck)}
+    raf=requestAnimationFrame(frame);
   }
   function finish(){
-    ended=true;running=false;cancelAnimationFrame(raf);
-    root.classList.remove('js-intro');
+    ended=true;state='off';cancelAnimationFrame(raf);
+    root.classList.remove('js-intro');root.classList.remove('js-gate');
     site.style.transform=site.style.clipPath=site.style.opacity=site.style.visibility='';
+    sndLabel();revealInit();
   }
-  function play(){
+  function setup(gate){
     window.scrollTo(0,0);
-    root.classList.add('js-intro');
-    ended=false;t0=0;layout();draw(0);
-    if(!running){running=true;raf=requestAnimationFrame(frame)}
+    root.classList.add('js-intro');if(gate)root.classList.add('js-gate');
+    ended=false;t0=0;layout();draw(0,performance.now()/1000);
+    if(state==='off'){state='idle';raf=requestAnimationFrame(frame)}else state='idle';
   }
-  window.addEventListener('resize',function(){if(running)layout()});
-  document.getElementById('skip').addEventListener('click',function(){if(!ended)finish()});
-  document.getElementById('replay').addEventListener('click',play);
-  if(/[?&]still=/.test(location.search)){root.classList.add('js-intro');layout();window.__seek=function(t){layout();draw(t)};window.__finish=finish;return}
-  var pl=new Image();pl.onload=pl.onerror=play;pl.src='plate.jpg';
+  function start(sound){
+    root.classList.remove('js-gate');
+    if(sound&&audioInit()){if(ac.state==='suspended')ac.resume();muted=false;master.gain.setTargetAtTime(.9,ac.currentTime,.05);audioIntro()}
+    t0=0;state='run';
+  }
+  window.addEventListener('resize',function(){if(state!=='off')layout()});
+  document.getElementById('enter').addEventListener('click',function(){start(true)});
+  document.getElementById('enter-mute').addEventListener('click',function(){start(false)});
+  document.getElementById('skip').addEventListener('click',function(){if(!ended){if(ac){var t=ac.currentTime;sfxG.gain.cancelScheduledValues(t);sfxG.gain.setTargetAtTime(0,t,.05);ramp(padG.gain,[[0,padG.gain.value],[1.5,.06]],t);ramp(padF.frequency,[[0,padF.frequency.value],[1.5,600]],t)}finish()}});
+  document.getElementById('replay').addEventListener('click',function(){setup(false);start(!!ac&&!muted)});
+  if(/[?&]still=/.test(location.search)){root.classList.add('js-intro');root.classList.add('js-gate');layout();window.__seek=function(t){if(t>0)root.classList.remove('js-gate');layout();draw(t,t+3)};window.__finish=finish;return}
+  var pl=new Image();pl.onload=pl.onerror=function(){setup(true)};pl.src='plate.jpg';
 })();
 </script>
 </body>

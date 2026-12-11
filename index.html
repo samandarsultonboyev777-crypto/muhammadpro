@@ -45,7 +45,7 @@ html{scrollbar-gutter:stable}
 #enter-mute{pointer-events:auto;cursor:pointer;background:none;border:0;color:var(--dim);font:500 13px var(--body);text-decoration:underline;text-underline-offset:3px;padding:6px 10px}
 #enter-mute:hover{color:var(--mist)}
 @keyframes pulse{0%{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 0 rgba(134,171,88,.5),0 18px 50px rgba(0,0,0,.5)}100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 26px rgba(134,171,88,0),0 18px 50px rgba(0,0,0,.5)}}
-#snd{position:fixed;left:16px;bottom:16px;z-index:30;font:500 12px var(--body);color:var(--mist);border-radius:999px;padding:8px 14px;cursor:pointer;background:rgba(233,239,233,.07);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.16)}
+#snd{position:fixed;right:16px;bottom:16px;z-index:30;font:500 12px var(--body);color:var(--mist);border-radius:999px;padding:8px 14px;cursor:pointer;background:rgba(233,239,233,.07);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.16)}
 #snd[aria-pressed="true"]{color:var(--moss)}
 .js-intro #snd,.js-intro #cur{display:none}
 #cur{position:fixed;left:0;top:0;width:460px;height:460px;border-radius:50%;pointer-events:none;z-index:4;opacity:0;transition:opacity .6s;background:radial-gradient(closest-side,rgba(134,171,88,.13),transparent);mix-blend-mode:screen}
@@ -59,7 +59,8 @@ html{scrollbar-gutter:stable}
 #skip:hover{background:rgba(233,239,233,.16)}
 </style>
 <div id="intro" aria-hidden="true"><div id="plate"></div></div><canvas id="stage" aria-hidden="true"></canvas><button id="skip" type="button">O'tkazib yuborish</button>
-<div id="gate"><div class="gate-mark">Muhammad<i>PRO</i></div><button id="enter" type="button">Kirish<span>♪ ovoz bilan</span></button><button id="enter-mute" type="button">Ovozsiz kirish</button></div>
+<div id="gate"><div class="gate-mark">Muhammad<i>PRO</i></div><button id="enter" type="button"><em>Kirish</em><span>♪ ovoz bilan</span></button><button id="enter-mute" type="button">Ovozsiz kirish</button></div>
+<div id="outro"><div class="gate-mark">Muhammad<i>PRO</i></div><p>Bog'lanish uchun</p><a class="phone" href="tel:+998958886446">+998 95 888 64 46</a><button id="reopen" type="button">Qayta ochish</button></div>
 <div id="cur" aria-hidden="true"></div>
 <button id="snd" type="button" aria-pressed="false">♪ Ovoz o'chiq</button>
 
@@ -76,7 +77,7 @@ nav a:hover{color:var(--mist)}
 </style>
 <header><div class="wrap bar">
   <a class="mark" href="#top">Muhammad<i>PRO</i></a>
-  <nav aria-label="Bo'limlar"><a href="#ishlar">Ishlar</a><a href="#narxlar">Narxlar</a><a href="#aloqa">Aloqa</a></nav>
+  <nav aria-label="Bo'limlar"><a href="#ishlar">Ishlar</a><a href="#narxlar">Narxlar</a><a href="#aloqa">Aloqa</a><button id="lang" type="button" aria-label="Til / Язык">RU</button></nav>
 </div></header>
 
 <style>
@@ -138,13 +139,14 @@ header{background:none!important;padding:14px 0!important}
   </div>
   <div class="hero-text">
     <div class="eyebrow">Grafik dizayn portfoliosi</div>
-    <h1><b>E'tiborni<br>ushlaydigan</b><span>dizayn</span><small>[ 2026 ]</small></h1>
+    <h1><b data-ru="Дизайн, который&lt;br&gt;цепляет">E'tiborni<br>ushlaydigan</b><span data-ru="внимание">dizayn</span><small>[ 2026 ]</small></h1>
     <div class="hero-row">
       <p>Cover, post, reels va mahsulot reklamasi. Har bir ish bitta vazifani bajaradi: odam to'xtab qarasin.</p>
-      <a class="cta" href="#ishlar">Ishlarni ko'rish <b aria-hidden="true">↓</b></a>
+      <a class="cta" href="#ishlar"><span>Ishlarni ko'rish</span> <b aria-hidden="true">↓</b></a>
     </div>
   </div>
-</div></section>
+</div><canvas id="viz" aria-hidden="true"></canvas></section>
+<div class="mq"><p class="mq-label">Kimlar bilan ishlaganman</p><div class="mq-track" aria-hidden="true"><span>Art Deco Study</span><span>CBC · Construction Business Club</span><span>Purion</span><span>Art Deco Design</span><span>Unex Academy</span><span>1000 проектов</span><span>Art Deco Study</span><span>CBC · Construction Business Club</span><span>Purion</span><span>Art Deco Design</span><span>Unex Academy</span><span>1000 проектов</span></div><p class="sr">Art Deco Study, CBC Construction Business Club, Purion, Art Deco Design, Unex Academy, 1000 проектов</p></div>
 
 <style>
 .sec{padding:clamp(40px,7vw,88px) 0;border-top:1px solid var(--line)}
@@ -176,7 +178,7 @@ header{background:none!important;padding:14px 0!important}
 </style>
 <section class="sec" id="ishlar"><div class="wrap">
   <div class="sec-head">
-    <h2>Ishlar<sup>19</sup></h2>
+    <h2 data-ru="Работы&lt;sup&gt;19&lt;/sup&gt;">Ishlar<sup>19</sup></h2>
     <div class="chips" role="group" aria-label="Toifa bo'yicha saralash">
       <button class="chip" type="button" data-f="all" aria-pressed="true">Hammasi</button>
       <button class="chip" type="button" data-f="cover" aria-pressed="false">Cover</button>
@@ -243,11 +245,38 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px;fl
   <h2>Loyihangizni birga qilamiz</h2>
   <p>Narxlar kelishilgan holda. Qo'ng'iroq qiling yoki yozing:</p>
   <a class="phone" href="tel:+998958886446">+998 95 888 64 46</a>
+  <div class="actions"><a class="tg" href="https://t.me/+998958886446?text=Salom!%20Dizayn%20bo%27yicha%20buyurtma%20bermoqchi%20edim.">Telegram'da yozish</a><button id="close-lid" type="button">Noutbukni yopish</button></div>
   <footer><span>© 2026 MuhammadPRO</span><button id="replay" type="button">Introni qayta ko'rish</button></footer>
 </div></section>
 
 </div>
 
+<style>
+#lang{font:700 11px var(--body);letter-spacing:.08em;color:var(--mist);cursor:pointer;border-radius:999px;padding:5px 10px;background:rgba(233,239,233,.08);border:1px solid rgba(255,255,255,.2)}
+#lang:hover{background:rgba(233,239,233,.2)}
+nav{align-items:center}
+#enter em{font-style:normal}
+#viz{position:absolute;left:0;right:0;bottom:0;width:100%;height:46px;opacity:.42;pointer-events:none}
+.mq{border-top:1px solid var(--line);padding:22px 0 26px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq-label{margin:0 0 12px;text-align:center;font:500 11px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.mq-track{display:flex;width:max-content;animation:mq 34s linear infinite;font:500 clamp(18px,2.4vw,28px) "Outfit",var(--display);color:rgba(233,239,233,.6);white-space:nowrap}
+.mq-track span{padding:0 28px}
+.mq-track span::after{content:"✦";margin-left:56px;color:var(--moss);font-size:.6em;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.tg{display:inline-flex;align-items:center;background:var(--moss);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;border-radius:999px;padding:13px 24px}
+.tg:hover{background:var(--mist)}
+#close-lid,#reopen{font:500 14px var(--body);color:var(--mist);cursor:pointer;border-radius:999px;padding:12px 22px;background:rgba(233,239,233,.07);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+#close-lid:hover,#reopen:hover{background:rgba(233,239,233,.18)}
+#outro{display:none;position:fixed;inset:0;z-index:53;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding-top:clamp(84px,17vh,160px);text-align:center;pointer-events:none}
+.js-outro #outro{display:flex;animation:fadein .8s ease both}
+#outro>*{pointer-events:auto}
+#outro p{margin:0;color:var(--dim);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+#outro .phone{margin:4px 0 16px}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}}
+.js-out #skip,.js-outro #skip{display:none!important}
+</style>
 <style>
 @media (max-width:820px){
 .wrap{padding:0 14px}
@@ -295,6 +324,15 @@ footer{padding:20px 0 28px;font-size:12px}
 #skip{right:12px;bottom:12px;font-size:12px;padding:8px 14px}
 #lb{padding:52px 8px 58px}
 #lb button{width:38px;height:38px;margin-top:-19px}
+#lang{padding:4px 8px;font-size:10px}
+.mq{padding:14px 0 16px}
+.mq-track{font-size:16px}
+.mq-track span{padding:0 16px}
+.mq-track span::after{margin-left:32px}
+.tg{font-size:13px;padding:10px 18px}
+#close-lid,#reopen{font-size:12.5px;padding:10px 16px}
+.actions{margin-top:16px;gap:8px}
+#viz{height:28px}
 #ishlar::before,#narxlar::before,#narxlar::after,#aloqa::before{width:260px;height:260px;filter:blur(50px);opacity:.7}
 }
 </style>
@@ -322,6 +360,32 @@ footer{padding:20px 0 28px;font-size:12px}
   document.getElementById('lb-prev').addEventListener('click',function(){show(cur-1)});
   document.getElementById('lb-next').addEventListener('click',function(){show(cur+1)});
   document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+
+  // Til: o'zbekcha / ruscha
+  var T={"Ishlar":"Работы","Narxlar":"Цены","Aloqa":"Контакты","Grafik dizayn portfoliosi":"Портфолио графического дизайна",
+  "Cover, post, reels va mahsulot reklamasi. Har bir ish bitta vazifani bajaradi: odam to'xtab qarasin.":"Обложки, посты, reels и реклама товаров. У каждой работы одна задача: чтобы человек остановился и посмотрел.",
+  "Ishlarni ko'rish":"Смотреть работы","Grafik dizayner":"Графический дизайнер","[ ishlar ]":"[ работ ]","Kimlar bilan ishlaganman":"С кем я работал",
+  "Hammasi":"Все","Cover":"Обложка","Reels cover":"Обложка Reels","Post":"Пост","Mahsulot":"Товары","Mahsulot reklamasi":"Реклама товара",
+  "Tanlov posteri":"Конкурсный постер","Podkast cover":"Обложка подкаста","YouTube cover":"Обложка YouTube","Narx kelishilgan holda":"Цена договорная",
+  "Loyihangizni birga qilamiz":"Сделаем ваш проект вместе","Narxlar kelishilgan holda. Qo'ng'iroq qiling yoki yozing:":"Цены договорные. Позвоните или напишите:",
+  "Telegram'da yozish":"Написать в Telegram","Noutbukni yopish":"Закрыть ноутбук","Introni qayta ko'rish":"Посмотреть интро снова","O'tkazib yuborish":"Пропустить",
+  "Kirish":"Войти","♪ ovoz bilan":"♪ со звуком","Ovozsiz kirish":"Войти без звука","Bog'lanish uchun":"Для связи","Qayta ochish":"Открыть снова"};
+  [].forEach.call(document.querySelectorAll("nav a,.eyebrow,.hero p,.cta span,.me-card span,.me-card small,.mq-label,.chip,.work small,.plan b,.plan span,#narxlar h2,.contact h2,.contact p,.tg,#close-lid,#replay,#skip,#enter em,#enter span,#enter-mute,#outro p,#reopen"),function(e){var r=T[e.textContent.trim()];if(r&&!e.hasAttribute('data-ru'))e.setAttribute('data-ru',r)});
+  var langBtn=document.getElementById('lang');
+  function setLang(l){root.lang=l;[].forEach.call(document.querySelectorAll('[data-ru]'),function(e){if(e.dataset.uz==null)e.dataset.uz=e.innerHTML;e.innerHTML=l==='ru'?e.dataset.ru:e.dataset.uz});langBtn.textContent=l==='ru'?'UZ':'RU';if(window.__snd)window.__snd();try{localStorage.setItem('mp-lang',l)}catch(e){}}
+  langBtn.addEventListener('click',function(){setLang(root.lang==='ru'?'uz':'ru')});
+  var saved='uz';try{saved=localStorage.getItem('mp-lang')||'uz'}catch(e){}
+  if(saved==='ru')setLang('ru');
+
+  // Musiqa vizuali (ovoz yoniq bo'lsa spektrga, bo'lmasa sekin to'lqinga qarab)
+  (function(){var cv=document.getElementById('viz');if(!cv||!cv.getContext)return;var x=cv.getContext('2d'),N=56,buf=new Uint8Array(64),lv=new Float32Array(N);
+    function tick(now){requestAnimationFrame(tick);if(root.classList.contains('js-outro')||document.hidden)return;
+      var w=cv.clientWidth,h=cv.clientHeight,d=Math.min(window.devicePixelRatio||1,2);if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+      x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);var an=window.__an,live=an&&!window.__muted;if(live)an.getByteFrequencyData(buf);
+      var bw=w/N,t=now/1000;x.fillStyle='#86ab58';
+      for(var i=0;i<N;i++){var m=Math.abs(i-N/2)/(N/2),idle=.16+.14*Math.sin(t*1.3+i*.45)+.08*Math.sin(t*.7-i*.9),v=live?idle*.6+buf[Math.floor((1-m)*26)]/255*.75:idle;
+        lv[i]+=(v-lv[i])*.18;var bh=Math.max(2,lv[i]*h*(1-.45*m));x.globalAlpha=.35+.65*(1-m);x.fillRect(i*bw+bw*.28,h-bh,bw*.44,bh)}}
+    requestAnimationFrame(tick)})();
 
   function showSite(){window.__introReady=true;root.classList.remove('js-intro')}
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -420,7 +484,7 @@ footer{padding:20px 0 28px;font-size:12px}
   // Kamera, fon va sahifa uyg'unligi
   var site=document.getElementById('site'),plate=document.getElementById('plate'),AX=.508,AY=.60,ELEV=22*Math.PI/180,OPEN=-106*Math.PI/180;
   var C=new THREE.Vector3(0,.04,0),pA=new THREE.Vector3(),pEnd=new THREE.Vector3(),tEnd=new THREE.Vector3(),nrm=new THREE.Vector3(),cp=new THREE.Vector3(),ct=new THREE.Vector3(),pr=new THREE.Vector3();
-  var vw=1,vh=1,sw=1,pw=1,ph=1,d0=1,offY=0,wR=1,hR=1;
+  var vw=1,vh=1,sw=1,pw=1,ph=1,d0=1,offY=0,wR=1,hR=1,scY=0,hdr=document.querySelector('header');
   function layout(){
     vw=intro.clientWidth||window.innerWidth;vh=intro.clientHeight||window.innerHeight;sw=site.clientWidth||vw;
     renderer.setSize(vw,vh,false);camera.aspect=vw/vh;
@@ -435,7 +499,7 @@ footer{padding:20px 0 28px;font-size:12px}
     screen.getWorldPosition(tEnd);nrm.set(0,0,1).transformDirection(screen.matrixWorld);
     hinge.rotation.x=keep;
     pEnd.copy(tEnd).addScaledVector(nrm,hR/2/th);
-    site.style.clipPath='inset(0 0 '+Math.max(0,site.offsetHeight-vh)+'px 0)';
+    site.style.clipPath='inset('+scY+'px 0 '+Math.max(0,site.offsetHeight-scY-vh)+'px 0)';
   }
 
   function clamp01(x){return x<0?0:x>1?1:x}
@@ -470,7 +534,7 @@ footer{padding:20px 0 28px;font-size:12px}
       var dx1=x1-x2,dx2=x3-x2,sx=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,sy=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1;
       var g=(sx*dy2-dx2*sy)/den,h=(dx1*sy-sx*dy1)/den;
       var a=x1-x0+g*x1,b=x3-x0+h*x3,d=y1-y0+g*y1,e=y3-y0+h*y3;
-      site.style.transform='matrix3d('+[a/sw,d/sw,0,g/sw,b/vh,e/vh,0,h/vh,0,0,1,0,x0,y0,0,1].join(',')+')';
+      site.style.transform='matrix3d('+[a/sw,d/sw,0,g/sw,b/vh,e/vh,0,h/vh,0,0,1,0,x0,y0,0,1].join(',')+')'+(scY?' translateY('+(-scY)+'px)':'');
       site.style.opacity=on;site.style.visibility='visible';
     }else{site.style.visibility='hidden'}
     renderer.render(scene,camera);
@@ -482,7 +546,7 @@ footer{padding:20px 0 28px;font-size:12px}
   function audioInit(){
     if(ac||!AC)return!!ac;
     try{ac=new AC()}catch(e){ac=null;return false}
-    master=ac.createGain();master.gain.value=.9;var comp=ac.createDynamicsCompressor();master.connect(comp);comp.connect(ac.destination);
+    master=ac.createGain();master.gain.value=.9;var comp=ac.createDynamicsCompressor();master.connect(comp);comp.connect(ac.destination);var an=ac.createAnalyser();an.fftSize=128;an.smoothingTimeConstant=.8;master.connect(an);window.__an=an;
     padF=ac.createBiquadFilter();padF.type='lowpass';padF.frequency.value=420;padF.Q.value=.8;
     padG=ac.createGain();padG.gain.value=0;padF.connect(padG);padG.connect(master);
     var dl=ac.createDelay(1),fb=ac.createGain(),wet=ac.createGain();dl.delayTime.value=.39;fb.gain.value=.45;wet.gain.value=.5;padG.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(master);
@@ -503,7 +567,9 @@ footer{padding:20px 0 28px;font-size:12px}
     var s=ac.createOscillator(),sg=ac.createGain();s.frequency.setValueAtTime(96,t+5.42);s.frequency.exponentialRampToValueAtTime(34,t+6.1);sg.gain.value=0;ramp(sg.gain,[[5.42,0],[5.46,.6],[6.4,0]],t);
     s.connect(sg);sg.connect(sfxG);s.start(t+5.42);s.stop(t+6.5);
   }
-  function sndLabel(){var on=ac&&!muted;sndBtn.textContent=on?'♪ Ovoz yoniq':'♪ Ovoz o\'chiq';sndBtn.setAttribute('aria-pressed',on?'true':'false')}
+  function sndLabel(){var on=ac&&!muted,ru=root.lang==='ru';window.__muted=!on;sndBtn.textContent=on?(ru?'♪ Звук вкл':'♪ Ovoz yoniq'):(ru?'♪ Звук выкл':'♪ Ovoz o\'chiq');sndBtn.setAttribute('aria-pressed',on?'true':'false')}
+  window.__snd=sndLabel;
+  function audioOutro(){var t=ac.currentTime+.03;sfxG.gain.cancelScheduledValues(t);sfxG.gain.setValueAtTime(1,t);ramp(padG.gain,[[0,padG.gain.value],[1.2,.16],[5,.07]],t);ramp(padF.frequency,[[0,padF.frequency.value],[1.5,1900],[4.6,520]],t);var n=ac.createBufferSource(),bp=ac.createBiquadFilter(),ng=ac.createGain();n.buffer=nbuf;n.loop=true;bp.type='bandpass';bp.Q.value=1.1;bp.frequency.setValueAtTime(4200,t);bp.frequency.exponentialRampToValueAtTime(240,t+2.3);ng.gain.value=0;ramp(ng.gain,[[0,0],[.3,.08],[2.4,0]],t);n.connect(bp);bp.connect(ng);ng.connect(sfxG);n.start(t);n.stop(t+2.6)}
   sndBtn.addEventListener('click',function(){
     if(!ac){if(audioInit()){muted=false;ramp(padG.gain,[[0,0],[2,.06]],ac.currentTime)}}
     else{muted=!muted;if(ac.state==='suspended')ac.resume();master.gain.setTargetAtTime(muted?0:.9,ac.currentTime,.08)}
@@ -530,17 +596,18 @@ footer{padding:20px 0 28px;font-size:12px}
     if(state==='off')return;
     var ck=now/1000;
     if(state==='idle'){draw(0,ck)}
+    else if(state==='out'){if(!t0)t0=now;var tr=END-(now-t0)/1000*1.2;if(tr<=0){draw(0,ck);state='idle';root.classList.remove('js-out');root.classList.add('js-outro')}else draw(tr,ck)}
     else{if(!t0)t0=now;var t=(now-t0)/1000;if(t>=END){draw(END,ck);finish();return}draw(t,ck)}
     raf=requestAnimationFrame(frame);
   }
   function finish(){
     ended=true;state='off';cancelAnimationFrame(raf);
-    root.classList.remove('js-intro');root.classList.remove('js-gate');
+    root.classList.remove('js-intro');root.classList.remove('js-gate');root.classList.remove('js-out');root.classList.remove('js-outro');scY=0;hdr.style.transform='';
     site.style.transform=site.style.clipPath=site.style.opacity=site.style.visibility='';
     sndLabel();revealInit();
   }
   function setup(gate){
-    window.scrollTo(0,0);
+    root.classList.remove('js-outro');scY=0;hdr.style.transform='';window.scrollTo({top:0,behavior:'instant'});
     root.classList.add('js-intro');if(gate)root.classList.add('js-gate');
     ended=false;t0=0;layout();draw(0,performance.now()/1000);
     if(state==='off'){state='idle';raf=requestAnimationFrame(frame)}else state='idle';
@@ -554,8 +621,17 @@ footer{padding:20px 0 28px;font-size:12px}
   document.getElementById('enter').addEventListener('click',function(){start(true)});
   document.getElementById('enter-mute').addEventListener('click',function(){start(false)});
   document.getElementById('skip').addEventListener('click',function(){if(!ended){if(ac){var t=ac.currentTime;sfxG.gain.cancelScheduledValues(t);sfxG.gain.setTargetAtTime(0,t,.05);ramp(padG.gain,[[0,padG.gain.value],[1.5,.06]],t);ramp(padF.frequency,[[0,padF.frequency.value],[1.5,600]],t)}finish()}});
+  function outro(){
+    if(state!=='off')return;
+    scY=Math.round(window.scrollY||0);hdr.style.transform='translateY('+scY+'px)';
+    root.classList.add('js-intro');root.classList.add('js-out');window.scrollTo({top:0,behavior:'instant'});
+    ended=false;t0=0;layout();draw(END,performance.now()/1000);state='out';raf=requestAnimationFrame(frame);
+    if(ac&&!muted)audioOutro();
+  }
+  document.getElementById('close-lid').addEventListener('click',outro);
+  document.getElementById('reopen').addEventListener('click',function(){setup(false);start(!!ac&&!muted)});
   document.getElementById('replay').addEventListener('click',function(){setup(false);start(!!ac&&!muted)});
-  if(/[?&]still=/.test(location.search)){root.classList.add('js-intro');root.classList.add('js-gate');layout();window.__seek=function(t){if(t>0)root.classList.remove('js-gate');layout();draw(t,t+3)};window.__finish=finish;return}
+  if(/[?&]still=/.test(location.search)){root.classList.add('js-intro');root.classList.add('js-gate');layout();window.__seek=function(t){if(t>0)root.classList.remove('js-gate');layout();draw(t,t+3)};window.__finish=finish;window.__outro=outro;return}
   var pl=new Image();pl.onload=pl.onerror=function(){setup(true)};pl.src='plate.jpg';
 })();
 </script>

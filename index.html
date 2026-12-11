@@ -84,11 +84,11 @@ header{background:none!important;padding:14px 0!important}
 .hero-grid{display:grid;grid-template-columns:minmax(260px,400px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;position:relative}
 .hero h1{font-size:clamp(38px,5.6vw,84px)!important;max-width:none!important}
 .hero-row{max-width:none!important}
-.me{position:relative;aspect-ratio:1/1;width:100%}
+.me{position:relative;aspect-ratio:1/1;width:100%;margin-bottom:46px}
 .me-glow{position:absolute;inset:-18%;background:radial-gradient(closest-side at 32% 38%,rgba(255,120,40,.42),transparent 70%),radial-gradient(closest-side at 72% 68%,rgba(134,171,88,.4),transparent 70%);filter:blur(30px)}
 .me-panel{position:absolute;inset:16% 0 0 0;border-radius:32px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 55%);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 70px rgba(0,0,0,.45)}
 .me img{position:absolute;left:50%;bottom:0;width:116%;max-width:none;height:auto;transform:translateX(-50%);-webkit-mask-image:linear-gradient(#000 70%,transparent 99%);mask-image:linear-gradient(#000 70%,transparent 99%);filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
-.me-card{position:absolute;left:-14px;bottom:20px;border-radius:20px;padding:14px 18px;display:flex;flex-direction:column;gap:2px;min-width:190px}
+.me-card{position:absolute;left:-14px;bottom:-46px;border-radius:20px;padding:14px 18px;display:flex;flex-direction:column;gap:2px;min-width:190px}
 .me-card b{font:600 15px var(--display)}
 .me-card span{color:var(--dim);font-size:13px}
 .me-card div{display:flex;align-items:baseline;gap:8px;margin-top:8px}
@@ -234,7 +234,8 @@ nav{font-size:12.5px;gap:14px}
 .hero{padding:18px 0 34px}
 .hero-grid{grid-template-columns:42% minmax(0,1fr);gap:14px;align-items:center}
 .me-panel{border-radius:18px}
-.me-card{left:-6px;bottom:8px;padding:7px 10px;border-radius:12px;min-width:0;gap:0}
+.me{margin-bottom:58px}
+.me-card{left:0;right:0;bottom:auto;top:100%;margin-top:6px;padding:7px 10px;border-radius:12px;min-width:0;gap:0}
 .me-card b{font-size:9.5px}
 .me-card span{font-size:9px}
 .me-card div{margin-top:3px;gap:5px}

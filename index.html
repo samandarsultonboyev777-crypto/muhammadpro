@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MuhammadPRO portfolio</title>
+<meta name="claude:search" content="MuhammadPRO: grafik dizaynerning animatsiyali portfolio sayti. Kirishda realistik moxli tosh ustidagi yopiq noutbuk ochiladi; sahifada chapda dizaynerning kesilgan surati va shisha (glassmorphism) panellar bor, kamera ekran ichiga kiradi va ekrandagi sahifa uzilishsiz butun oynani egallaydi. 19 ta ish (cover, reels cover, post, mahsulot reklamasi) toifalar bo'yicha saralanadi va kattalashtirib ko'riladi; narxlar va aloqa bo'limlari bor. Qorong'i, o'rmon-yashil uslub, 3D intro, landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Outfit:wght@400;500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js-intro');setTimeout(function(){if(!window.__introReady)document.documentElement.classList.remove('js-intro')},9000)</script>
+<style>
+/* Reja: bitta qorong'i dunyo (tungi o'rmon). Chapga tekislangan yirik sarlavha, ostida ishlar to'ri. */
+:root{color-scheme:dark;--ink:#070b09;--stone:#131916;--mist:#e9efe9;--dim:#8f9c93;--moss:#86ab58;--moss-deep:#2c4520;--line:rgba(233,239,233,.13);
+--display:"Unbounded","Arial Black",system-ui,sans-serif;--body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--mist);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.js-intro body{overflow:hidden}
+html{scrollbar-gutter:stable}
+.js-intro #site{position:relative;z-index:51;background:var(--ink);transform-origin:0 0;will-change:transform;visibility:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:50;display:none}
+.js-intro #intro{display:block}
+#intro{overflow:hidden;background:#000}
+#plate{position:absolute;left:0;top:0;transform-origin:0 0;background:url(plate.jpg) center/100% 100% no-repeat;will-change:transform,opacity;-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent)}
+#stage{position:fixed;inset:0;z-index:52;width:100%;height:100%;display:none;pointer-events:none}
+.js-intro #stage,.js-intro #skip{display:block}
+#skip{display:none;z-index:53;position:fixed;right:20px;bottom:20px;font:500 13px var(--body);color:var(--mist);background:rgba(233,239,233,.08);border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer}
+#skip:hover{background:rgba(233,239,233,.16)}
+</style>
+<div id="intro" aria-hidden="true"><div id="plate"></div></div><canvas id="stage" aria-hidden="true"></canvas><button id="skip" type="button">O'tkazib yuborish</button>
+
+<div id="site">
+
+<style>
+header{position:sticky;top:0;z-index:10;background:linear-gradient(var(--ink),rgba(7,11,9,.82) 70%,transparent);padding:18px 0 26px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mark{font:800 17px var(--display);letter-spacing:-.01em;text-decoration:none}
+.mark i{color:var(--moss);font-style:normal}
+nav{display:flex;gap:clamp(14px,3vw,34px);font-size:14px;font-weight:500}
+nav a{text-decoration:none;color:var(--dim)}
+nav a:hover{color:var(--mist)}
+</style>
+<header><div class="wrap bar">
+  <a class="mark" href="#top">Muhammad<i>PRO</i></a>
+  <nav aria-label="Bo'limlar"><a href="#ishlar">Ishlar</a><a href="#narxlar">Narxlar</a><a href="#aloqa">Aloqa</a></nav>
+</div></header>
+
+<style>
+.hero{position:relative;padding:clamp(28px,6vw,72px) 0 clamp(48px,8vw,96px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto 35%;height:120%;background:radial-gradient(closest-side,rgba(134,171,88,.22),transparent 70%);pointer-events:none}
+.eyebrow{font:500 13px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--moss)}
+.hero h1{font:500 clamp(40px,7vw,96px)/.98 "Outfit",var(--display);letter-spacing:-.01em;margin:18px 0 28px;position:relative}
+.hero h1 b{display:block;font-weight:500;text-transform:uppercase;background:radial-gradient(ellipse 60% 95% at 46% 55%,#d6f59c 0%,#86ab58 34%,#e9efe9 78%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 small{font:500 12px var(--body);letter-spacing:.14em;color:var(--dim);vertical-align:middle;margin-left:18px;white-space:nowrap}
+.hero h1 span{font-weight:400;color:var(--moss);letter-spacing:-.02em}
+.hero-row{display:flex;gap:28px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;position:relative}
+.hero p{max-width:46ch;margin:0;color:var(--dim);font-size:clamp(16px,1.5vw,19px)}
+.stack{position:absolute;right:clamp(16px,4vw,40px);top:8px;width:min(30vw,360px);aspect-ratio:1/1.05;pointer-events:none}
+.stack img{position:absolute;border-radius:12px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.55);height:auto}
+.stack img:nth-child(1){width:92%;right:0;top:0;transform:rotate(4deg)}
+.stack img:nth-child(2){width:50%;left:0;top:30%;transform:rotate(-7deg)}
+.stack img:nth-child(3){width:44%;right:6%;top:42%;transform:rotate(6deg)}
+@media (max-width:900px){.stack{display:none}}
+@media (min-width:901px){.hero h1,.hero-row{max-width:calc(100% - min(32vw,390px))}}
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--mist);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;border-radius:999px;padding:8px 8px 8px 24px}
+.cta b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--mist);font-weight:400;transition:transform .25s}
+.cta:hover b{transform:rotate(45deg)}
+
+/* Shisha effekt */
+.bar,.chip,.plan,.me-card,#lb button,#skip,#replay{background:rgba(233,239,233,.07);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04),0 16px 44px rgba(0,0,0,.32)}
+header{background:none!important;padding:14px 0!important}
+.bar{border-radius:999px;padding:12px 22px}
+.plan{border-style:solid!important}
+.hero-grid{display:grid;grid-template-columns:minmax(260px,400px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;position:relative}
+.hero h1{font-size:clamp(38px,5.6vw,84px)!important;max-width:none!important}
+.hero-row{max-width:none!important}
+.me{position:relative;aspect-ratio:1/1;width:100%}
+.me-glow{position:absolute;inset:-18%;background:radial-gradient(closest-side at 32% 38%,rgba(255,120,40,.42),transparent 70%),radial-gradient(closest-side at 72% 68%,rgba(134,171,88,.4),transparent 70%);filter:blur(30px)}
+.me-panel{position:absolute;inset:16% 0 0 0;border-radius:32px;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 55%);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 70px rgba(0,0,0,.45)}
+.me img{position:absolute;left:50%;bottom:0;width:116%;max-width:none;height:auto;transform:translateX(-50%);-webkit-mask-image:linear-gradient(#000 70%,transparent 99%);mask-image:linear-gradient(#000 70%,transparent 99%);filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.me-card{position:absolute;left:-14px;bottom:20px;border-radius:20px;padding:14px 18px;display:flex;flex-direction:column;gap:2px;min-width:190px}
+.me-card b{font:600 15px var(--display)}
+.me-card span{color:var(--dim);font-size:13px}
+.me-card div{display:flex;align-items:baseline;gap:8px;margin-top:8px}
+.me-card strong{font:400 34px/1 "Outfit",var(--display)}
+.me-card small{font-size:11px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.sec{position:relative;overflow:hidden}
+.sec>.wrap{position:relative}
+#ishlar::before,#narxlar::before,#aloqa::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;filter:blur(70px);pointer-events:none}
+#ishlar::before{right:-160px;top:-220px;background:rgba(134,171,88,.22)}
+#narxlar::before{left:-140px;top:-40px;background:rgba(255,120,40,.2)}
+#narxlar::after{content:"";position:absolute;right:6%;bottom:-200px;width:420px;height:420px;border-radius:50%;filter:blur(70px);background:rgba(134,171,88,.24);pointer-events:none}
+#aloqa::before{right:-120px;bottom:-260px;background:rgba(134,171,88,.2)}
+.work{border-color:rgba(255,255,255,.14)!important;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.work span{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:linear-gradient(rgba(10,14,12,.15),rgba(10,14,12,.6))!important;padding-top:14px!important;border-top:1px solid rgba(255,255,255,.14)}
+@media (max-width:820px){.hero-grid{grid-template-columns:1fr}.me{max-width:330px;margin:0 auto 8px}.me-card{left:-6px}}
+</style>
+<section class="hero" id="top"><div class="wrap hero-grid">
+  <div class="me">
+    <div class="me-glow" aria-hidden="true"></div>
+    <div class="me-panel" aria-hidden="true"></div>
+    <img src="me.webp" alt="MuhammadPRO, grafik dizayner" width="1000" height="718">
+    <div class="me-card"><b>MuhammadPRO</b><span>Grafik dizayner</span><div><strong>19</strong><small>[ ishlar ]</small></div></div>
+  </div>
+  <div class="hero-text">
+    <div class="eyebrow">Grafik dizayn portfoliosi</div>
+    <h1><b>E'tiborni<br>ushlaydigan</b><span>dizayn</span><small>[ 2026 ]</small></h1>
+    <div class="hero-row">
+      <p>Cover, post, reels va mahsulot reklamasi. Har bir ish bitta vazifani bajaradi: odam to'xtab qarasin.</p>
+      <a class="cta" href="#ishlar">Ishlarni ko'rish <b aria-hidden="true">↓</b></a>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.sec{padding:clamp(40px,7vw,88px) 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sec h2{font-size:clamp(26px,4vw,46px);font-weight:600;letter-spacing:-.02em}
+.sec h2 sup{font:500 14px var(--body);color:var(--moss);margin-left:8px;letter-spacing:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:500 14px var(--body);color:var(--dim);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.chip:hover{color:var(--mist)}
+.chip[aria-pressed="true"]{background:var(--moss);border-color:var(--moss);color:var(--ink);font-weight:700}
+.grid{columns:4 250px;column-gap:18px}
+.work{display:block;width:100%;margin:0 0 18px;padding:0;break-inside:avoid;position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--stone);cursor:zoom-in;color:var(--mist);text-align:left;font:inherit}
+.work[hidden]{display:none}
+.work img{display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.work:hover img,.work:focus-visible img{transform:scale(1.045)}
+.work span{position:absolute;left:0;right:0;bottom:0;padding:38px 14px 12px;background:linear-gradient(transparent,rgba(4,7,5,.9));display:flex;flex-direction:column;gap:2px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.work:hover span,.work:focus-visible span{opacity:1;transform:none}
+@media (hover:none){.work span{opacity:1;transform:none}}
+.work b{font:700 15px/1.3 var(--body)}
+.work small{color:var(--moss);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+#lb{position:fixed;inset:0;z-index:40;background:rgba(3,5,4,.94);display:none;align-items:center;justify-content:center;padding:56px 16px 64px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#lb p{position:absolute;left:0;right:0;bottom:20px;margin:0;text-align:center;font-weight:700;font-size:15px}
+#lb button{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:1px solid var(--line);background:rgba(233,239,233,.08);color:var(--mist);font-size:20px;cursor:pointer}
+#lb button:hover{background:rgba(233,239,233,.18)}
+#lb-prev{left:14px}#lb-next{right:14px}
+#lb #lb-close{top:14px;right:14px;margin:0}
+</style>
+<section class="sec" id="ishlar"><div class="wrap">
+  <div class="sec-head">
+    <h2>Ishlar<sup>19</sup></h2>
+    <div class="chips" role="group" aria-label="Toifa bo'yicha saralash">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">Hammasi</button>
+      <button class="chip" type="button" data-f="cover" aria-pressed="false">Cover</button>
+      <button class="chip" type="button" data-f="reels" aria-pressed="false">Reels cover</button>
+      <button class="chip" type="button" data-f="post" aria-pressed="false">Post</button>
+      <button class="chip" type="button" data-f="product" aria-pressed="false">Mahsulot</button>
+    </div>
+  </div>
+  <div class="grid">
+    <button class="work" type="button" data-cat="cover"><img src="works/w01.jpg" alt="Doomsday × Registon" width="1280" height="720" loading="lazy"><span><b>Doomsday × Registon</b><small>Tanlov posteri</small></span></button>
+    <button class="work" type="button" data-cat="product"><img src="works/w06.jpg" alt="Purion Madina" width="800" height="1000" loading="lazy"><span><b>Purion Madina</b><small>Mahsulot reklamasi</small></span></button>
+    <button class="work" type="button" data-cat="reels"><img src="works/w10.jpg" alt="Interyer dizaynerlarning xatosi" width="800" height="1422" loading="lazy"><span><b>Interyer dizaynerlarning xatosi</b><small>Reels cover</small></span></button>
+    <button class="work" type="button" data-cat="cover"><img src="works/w02.jpg" alt="0 dan arxitektorlikkacha" width="1280" height="720" loading="lazy"><span><b>0 dan arxitektorlikkacha</b><small>Podkast cover</small></span></button>
+    <button class="work" type="button" data-cat="post"><img src="works/w16.jpg" alt="Unex Academy" width="800" height="1000" loading="lazy"><span><b>Unex Academy</b><small>Post</small></span></button>
+    <button class="work" type="button" data-cat="product"><img src="works/w07.jpg" alt="Purion Green House" width="800" height="1000" loading="lazy"><span><b>Purion Green House</b><small>Mahsulot reklamasi</small></span></button>
+    <button class="work" type="button" data-cat="reels"><img src="works/w11.jpg" alt="AutoCAD kursida nimalar o'rgatiladi" width="800" height="1422" loading="lazy"><span><b>AutoCAD kursida nimalar o'rgatiladi</b><small>Reels cover</small></span></button>
+    <button class="work" type="button" data-cat="cover"><img src="works/w03.jpg" alt="Uy qurishdagi eng katta xatolar" width="1280" height="720" loading="lazy"><span><b>Uy qurishdagi eng katta xatolar</b><small>Podkast cover</small></span></button>
+    <button class="work" type="button" data-cat="post"><img src="works/w04.jpg" alt="Qurilish saboqlari, 15-dars" width="800" height="1000" loading="lazy"><span><b>Qurilish saboqlari, 15-dars</b><small>Post</small></span></button>
+    <button class="work" type="button" data-cat="reels"><img src="works/w12.jpg" alt="Online va oflayn kurs farqi" width="800" height="1422" loading="lazy"><span><b>Online va oflayn kurs farqi</b><small>Reels cover</small></span></button>
+    <button class="work" type="button" data-cat="post"><img src="works/w17.jpg" alt="Kripto-aktivlar" width="800" height="1000" loading="lazy"><span><b>Kripto-aktivlar</b><small>Post</small></span></button>
+    <button class="work" type="button" data-cat="product"><img src="works/w08.jpg" alt="Purion Yunus" width="800" height="1000" loading="lazy"><span><b>Purion Yunus</b><small>Mahsulot reklamasi</small></span></button>
+    <button class="work" type="button" data-cat="reels"><img src="works/w13.jpg" alt="Administratorga berilgan savollar" width="800" height="1422" loading="lazy"><span><b>Administratorga berilgan savollar</b><small>Reels cover</small></span></button>
+    <button class="work" type="button" data-cat="cover"><img src="works/w19.jpg" alt="Yosh arxitektor" width="1280" height="720" loading="lazy"><span><b>Yosh arxitektor</b><small>YouTube cover</small></span></button>
+    <button class="work" type="button" data-cat="post"><img src="works/w05.jpg" alt="Chempion sotuvchi" width="800" height="1000" loading="lazy"><span><b>Chempion sotuvchi</b><small>Post</small></span></button>
+    <button class="work" type="button" data-cat="reels"><img src="works/w14.jpg" alt="Shogird bo'lmoqchiman" width="800" height="1422" loading="lazy"><span><b>Shogird bo'lmoqchiman</b><small>Reels cover</small></span></button>
+    <button class="work" type="button" data-cat="post"><img src="works/w18.jpg" alt="Kripto obmen" width="800" height="1000" loading="lazy"><span><b>Kripto obmen</b><small>Post</small></span></button>
+    <button class="work" type="button" data-cat="post"><img src="works/w09.jpg" alt="Revit guruhlariga qabul" width="1280" height="1279" loading="lazy"><span><b>Revit guruhlariga qabul</b><small>Post</small></span></button>
+    <button class="work" type="button" data-cat="reels"><img src="works/w15.jpg" alt="Kasbingiz sizga yoqishi shart" width="800" height="1422" loading="lazy"><span><b>Kasbingiz sizga yoqishi shart</b><small>Reels cover</small></span></button>
+  </div>
+</div></section>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Ishni kattalashtirib ko'rish">
+  <img id="lb-img" alt=""><p id="lb-cap"></p>
+  <button id="lb-prev" type="button" aria-label="Oldingi ish">←</button>
+  <button id="lb-next" type="button" aria-label="Keyingi ish">→</button>
+  <button id="lb-close" type="button" aria-label="Yopish">×</button>
+</div>
+
+<style>
+.soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.plan{border:1px dashed var(--line);border-radius:14px;padding:24px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.plan b{font:600 18px var(--display)}
+.plan span{color:var(--dim);font-size:14px}
+</style>
+<section class="sec" id="narxlar"><div class="wrap">
+  <div class="sec-head"><h2>Narxlar</h2></div>
+  <div class="soon">
+    <div class="plan"><b>Cover</b><span>Narx kelishilgan holda</span></div>
+    <div class="plan"><b>Reels cover</b><span>Narx kelishilgan holda</span></div>
+    <div class="plan"><b>Post</b><span>Narx kelishilgan holda</span></div>
+    <div class="plan"><b>Mahsulot reklamasi</b><span>Narx kelishilgan holda</span></div>
+  </div>
+</div></section>
+
+<style>
+.contact h2{font-size:clamp(30px,6vw,76px);font-weight:800;letter-spacing:-.03em;max-width:14ch}
+.contact p{color:var(--dim);margin:18px 0 0}
+.phone{display:inline-block;margin-top:14px;font:500 clamp(26px,4.4vw,52px)/1.1 "Outfit",var(--display);color:var(--moss);text-decoration:none;font-variant-numeric:tabular-nums}
+.phone:hover{color:var(--mist)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:28px 0 40px;color:var(--dim);font-size:13px}
+#replay{font:500 13px var(--body);color:var(--mist);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+#replay:hover{border-color:var(--moss)}
+</style>
+<section class="sec contact" id="aloqa"><div class="wrap">
+  <h2>Loyihangizni birga qilamiz</h2>
+  <p>Narxlar kelishilgan holda. Qo'ng'iroq qiling yoki yozing:</p>
+  <a class="phone" href="tel:+998958886446">+998 95 888 64 46</a>
+  <footer><span>© 2026 MuhammadPRO</span><button id="replay" type="button">Introni qayta ko'rish</button></footer>
+</div></section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var root=document.documentElement, intro=document.getElementById('intro'), canvas=document.getElementById('stage');
+
+  // Saralash
+  var chips=[].slice.call(document.querySelectorAll('.chip')), works=[].slice.call(document.querySelectorAll('.work'));
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
+    var f=c.getAttribute('data-f');
+    works.forEach(function(w){w.hidden=!(f==='all'||w.getAttribute('data-cat')===f)});
+  })});
+
+  // Kattalashtirib ko'rish
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap'), cur=0, opener=null;
+  function vis(){return works.filter(function(w){return !w.hidden})}
+  function show(i){var v=vis();if(!v.length)return;cur=(i+v.length)%v.length;var im=v[cur].querySelector('img');lbImg.src=im.getAttribute('src');lbImg.alt=im.alt;lbCap.textContent=im.alt}
+  works.forEach(function(w){w.addEventListener('click',function(){opener=w;show(vis().indexOf(w));lb.classList.add('on');document.getElementById('lb-close').focus()})});
+  function closeLb(){lb.classList.remove('on');if(opener)opener.focus()}
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target===lbImg)closeLb()});
+  document.getElementById('lb-close').addEventListener('click',closeLb);
+  document.getElementById('lb-prev').addEventListener('click',function(){show(cur-1)});
+  document.getElementById('lb-next').addEventListener('click',function(){show(cur+1)});
+  document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+
+  function showSite(){window.__introReady=true;root.classList.remove('js-intro')}
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!window.THREE){showSite();document.getElementById('replay').hidden=true;return}
+
+  var renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true})}catch(e){showSite();document.getElementById('replay').hidden=true;return}
+  window.__introReady=true;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.outputEncoding=THREE.sRGBEncoding;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  renderer.setClearColor(0x000000,0);
+
+  var scene=new THREE.Scene(), FOV=30, camera=new THREE.PerspectiveCamera(FOV,1,0.05,200);
+
+  // Studiya yorug'ligi: akslar uchun muhit xaritasi
+  (function(){
+    var es=new THREE.Scene();
+    es.add(new THREE.Mesh(new THREE.SphereGeometry(40,24,16),new THREE.MeshBasicMaterial({color:0x06080a,side:THREE.BackSide})));
+    function box(w,h,x,y,z,c,k){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)}
+    box(16,9,-9,14,6,0xffffff,7);box(5,14,16,5,2,0xbfd4ff,3);box(22,5,0,5,-18,0xffffff,1.6);box(26,3,0,-3,14,0x5f8a4a,.9);box(4,10,-17,3,-4,0xfff1dc,2.2);
+    var pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(es,0.03).texture;pm.dispose();
+  })();
+  var key=new THREE.DirectionalLight(0xffffff,.9);key.position.set(-5,8,4);scene.add(key);
+  scene.add(new THREE.AmbientLight(0x9fb0a6,.12));
+
+  function rrect(w,h,r,y0){var sh=new THREE.Shape(),x=-w/2,y=y0;
+    sh.moveTo(x+r,y);sh.lineTo(x+w-r,y);sh.quadraticCurveTo(x+w,y,x+w,y+r);sh.lineTo(x+w,y+h-r);sh.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    sh.lineTo(x+r,y+h);sh.quadraticCurveTo(x,y+h,x,y+h-r);sh.lineTo(x,y+r);sh.quadraticCurveTo(x,y,x+r,y);return sh}
+  function tex(c){var t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t}
+  function soft(w,h,stops){var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.translate(w/2,h/2);x.scale(1,h/w);var g=x.createRadialGradient(0,0,0,0,0,w/2);stops.forEach(function(s){g.addColorStop(s[0],s[1])});x.fillStyle=g;x.fillRect(-w/2,-w/2,w,w);return new THREE.CanvasTexture(c)}
+
+  var W=3.2,D=2.2,BH=.085,LH=.045;
+  var alu=new THREE.MeshStandardMaterial({color:0x8d9094,metalness:1,roughness:.36,envMapIntensity:1.15});
+  var laptop=new THREE.Group();scene.add(laptop);
+
+  // Soya va ekran shu'lasi (tosh ustida)
+  var sh1=new THREE.Mesh(new THREE.PlaneGeometry(W*1.5,D*1.7),new THREE.MeshBasicMaterial({map:soft(256,256,[[0,'rgba(0,0,0,.9)'],[.5,'rgba(0,0,0,.62)'],[1,'rgba(0,0,0,0)']]),transparent:true,depthWrite:false,toneMapped:false}));
+  sh1.rotation.x=-Math.PI/2;sh1.position.set(.08,.002,.06);laptop.add(sh1);
+  var spill=new THREE.Mesh(new THREE.PlaneGeometry(W*1.9,D*1.6),new THREE.MeshBasicMaterial({map:soft(256,256,[[0,'rgba(190,225,200,1)'],[1,'rgba(190,225,200,0)']]),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,opacity:0}));
+  spill.rotation.x=-Math.PI/2;spill.position.set(0,.004,D*.75);laptop.add(spill);
+
+  // Korpus
+  var bg=new THREE.ExtrudeGeometry(rrect(W,D,.16,-D/2),{depth:BH-.03,bevelEnabled:true,bevelSize:.015,bevelThickness:.015,bevelSegments:4,curveSegments:14});
+  bg.rotateX(-Math.PI/2);bg.translate(0,.015,0);laptop.add(new THREE.Mesh(bg,alu));
+
+  var kc=document.createElement('canvas');kc.width=2048;kc.height=1408;var kx=kc.getContext('2d');
+  function rr(x,y,w,h,r){kx.beginPath();kx.moveTo(x+r,y);kx.arcTo(x+w,y,x+w,y+h,r);kx.arcTo(x+w,y+h,x,y+h,r);kx.arcTo(x,y+h,x,y,r);kx.arcTo(x,y,x+w,y,r);kx.fill()}
+  kx.fillStyle='#8d9094';kx.fillRect(0,0,2048,1408);
+  kx.fillStyle='#7d8084';for(var gy=0;gy<56;gy++)for(var gx=0;gx<8;gx++){kx.beginPath();kx.arc(40+gx*12,150+gy*11,2.6,0,7);kx.arc(2008-gx*12,150+gy*11,2.6,0,7);kx.fill()}
+  kx.fillStyle='#0b0c0d';rr(150,104,1748,712,18);
+  var rows=[[14,1],[14,1],[14,1],[13,1],[12,1],[10,1]],ky=114,kw;
+  for(var r=0;r<6;r++){var n=rows[r][0],kh=r===0?70:116;kw=(1728-(n-1)*10)/n;
+    for(var c=0;c<n;c++){var gk=kx.createLinearGradient(0,ky,0,ky+kh);gk.addColorStop(0,'#232629');gk.addColorStop(1,'#17191b');kx.fillStyle=gk;
+      if(r===5&&c===4){rr(160+c*(kw+10),ky,kw*5+40,kh,10);c+=4;continue}
+      rr(160+c*(kw+10),ky,kw,kh,10)}
+    ky+=kh+10}
+  kx.fillStyle='rgba(255,255,255,.055)';rr(664,868,720,470,16);kx.strokeStyle='rgba(0,0,0,.28)';kx.lineWidth=2;kx.strokeRect(665,869,718,468);
+  var kb=new THREE.Mesh(new THREE.PlaneGeometry(W-.06,D-.06),new THREE.MeshStandardMaterial({map:tex(kc),metalness:.9,roughness:.42,envMapIntensity:1.05}));
+  kb.rotation.x=-Math.PI/2;kb.position.y=BH+.0012;laptop.add(kb);
+
+  // Qopqoq
+  var hinge=new THREE.Group();hinge.position.set(0,BH+.006,-D/2+.02);laptop.add(hinge);
+  var hb=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,W*.72,20),new THREE.MeshStandardMaterial({color:0x111214,metalness:.6,roughness:.4}));hb.rotation.z=Math.PI/2;hb.position.set(0,.0,.0);hinge.add(hb);
+  var lg=new THREE.ExtrudeGeometry(rrect(W,D-.02,.16,-(D-.02)),{depth:LH-.02,bevelEnabled:true,bevelSize:.01,bevelThickness:.01,bevelSegments:4,curveSegments:14});
+  lg.rotateX(-Math.PI/2);lg.translate(0,.01,0);hinge.add(new THREE.Mesh(lg,alu));
+  var LD=D-.02,bezel=new THREE.Mesh(new THREE.ShapeGeometry(rrect(W-.03,LD-.03,.15,-(LD-.03)/2),14),new THREE.MeshStandardMaterial({color:0x020203,metalness:0,roughness:.08,envMapIntensity:.9}));
+  bezel.rotation.x=Math.PI/2;bezel.position.set(0,-.0015,LD/2);hinge.add(bezel);
+
+  var SW=W-.17,SH=LD-.19;
+  var screen=new THREE.Mesh(new THREE.PlaneGeometry(SW,SH),new THREE.MeshBasicMaterial({color:0x000000,toneMapped:false}));
+  screen.rotation.x=Math.PI/2;screen.position.set(0,-.003,LD/2+.01);hinge.add(screen);
+  // Ekrandagi "teshik": shu joydan haqiqiy sahifaning o'zi ko'rinadi
+  var hole=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0,blending:THREE.NoBlending,depthWrite:false,toneMapped:false}));
+  hole.position.z=.0006;hole.renderOrder=5;screen.add(hole);
+  var glass=new THREE.Mesh(new THREE.PlaneGeometry(SW,SH),new THREE.MeshStandardMaterial({color:0x000000,metalness:0,roughness:.05,transparent:true,opacity:.1,envMapIntensity:1.4,depthWrite:false}));
+  glass.position.z=.0012;glass.renderOrder=6;screen.add(glass);
+  var INK=new THREE.Color(0x070b09).convertSRGBToLinear();
+
+  // Tuman
+  var ftex=soft(128,128,[[0,'rgba(215,225,220,.5)'],[1,'rgba(215,225,220,0)']]),mists=[],seed=11;
+  function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+  for(var j=0;j<7;j++){var mm=new THREE.Mesh(new THREE.PlaneGeometry(9,3.2),new THREE.MeshBasicMaterial({map:ftex,transparent:true,opacity:.13,depthWrite:false,toneMapped:false}));
+    mm.userData={x:-7+j*2.3,z:2.6+rnd()*2.5,sp:.12+rnd()*.2,ph:rnd()*6};mm.position.y=-1.5+rnd()*.5;scene.add(mm);mists.push(mm)}
+
+  // Kamera, fon va sahifa uyg'unligi
+  var site=document.getElementById('site'),plate=document.getElementById('plate'),AX=.508,AY=.60,ELEV=22*Math.PI/180,OPEN=-106*Math.PI/180;
+  var C=new THREE.Vector3(0,.04,0),pA=new THREE.Vector3(),pEnd=new THREE.Vector3(),tEnd=new THREE.Vector3(),nrm=new THREE.Vector3(),cp=new THREE.Vector3(),ct=new THREE.Vector3(),pr=new THREE.Vector3();
+  var vw=1,vh=1,sw=1,pw=1,ph=1,d0=1,offY=0,wR=1,hR=1;
+  function layout(){
+    vw=intro.clientWidth||window.innerWidth;vh=intro.clientHeight||window.innerHeight;sw=site.clientWidth||vw;
+    renderer.setSize(vw,vh,false);camera.aspect=vw/vh;
+    pw=Math.min(Math.max(vw,vh*16/9),.84*vw/.345);ph=pw*9/16;
+    plate.style.width=pw+'px';plate.style.height=ph+'px';
+    var th=Math.tan(FOV/2*Math.PI/180);
+    d0=W*vh/(2*th*.345*pw);offY=.1*vh;
+    pA.set(0,Math.sin(ELEV),Math.cos(ELEV)).multiplyScalar(d0).add(C);
+    if(sw/vh>=SW/SH){wR=SW;hR=SW*vh/sw}else{hR=SH;wR=SH*sw/vh}
+    hole.scale.set(wR,hR,1);
+    var keep=hinge.rotation.x;hinge.rotation.x=OPEN;scene.updateMatrixWorld(true);
+    screen.getWorldPosition(tEnd);nrm.set(0,0,1).transformDirection(screen.matrixWorld);
+    hinge.rotation.x=keep;
+    pEnd.copy(tEnd).addScaledVector(nrm,hR/2/th);
+    site.style.clipPath='inset(0 0 '+Math.max(0,site.offsetHeight-vh)+'px 0)';
+  }
+
+  function clamp01(x){return x<0?0:x>1?1:x}
+  function io(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+  function outC(x){return 1-Math.pow(1-x,3)}
+  function sstep(a,b,x){x=clamp01((x-a)/(b-a));return x*x*(3-2*x)}
+  var HW=[[-.5,.5],[.5,.5],[.5,-.5],[-.5,-.5]],P=[[0,0],[0,0],[0,0],[0,0]],END=5.5;
+
+  function draw(t){
+    var open=outC(clamp01((t-.9)/1.9));hinge.rotation.x=OPEN*open;
+    var on=clamp01((t-1.9)/.7);screen.material.color.copy(INK).multiplyScalar(on);spill.material.opacity=on*.2;
+    var fly=io(clamp01((t-2.9)/(END-2.9))), drift=clamp01(t/2.9);
+    cp.copy(pA).multiplyScalar(1-.035*drift*(2-drift)).lerp(pEnd,fly);
+    ct.lerpVectors(C,tEnd,fly);
+    camera.position.copy(cp);camera.lookAt(ct);
+    camera.setViewOffset(vw,vh,(vw-sw)/2*fly,-offY*(1-fly),vw,vh);
+    camera.updateMatrixWorld(true);scene.updateMatrixWorld(true);
+    glass.material.opacity=.1*(1-sstep(.3,.9,fly));
+    for(var i=0;i<mists.length;i++){var m=mists[i],u=m.userData;m.position.x=u.x+Math.sin(t*u.sp+u.ph)*1.4;m.position.z=u.z;m.quaternion.copy(camera.quaternion);m.material.opacity=.13*(1-sstep(.2,.7,fly))}
+    pr.copy(C).project(camera);
+    var px=(pr.x*.5+.5)*vw,py=(-pr.y*.5+.5)*vh,s=d0/camera.position.distanceTo(C);
+    plate.style.transform='translate('+(px-AX*pw*s)+'px,'+(py-AY*ph*s)+'px) scale('+s+')';
+    plate.style.opacity=1-sstep(.45,.92,fly);
+    plate.style.filter=fly>.02?'blur('+(fly*10/s).toFixed(2)+'px)':'none';
+    // Sahifani ekran to'rtburchagiga aniq joylash
+    if(on>0){
+      for(var k=0;k<4;k++){pr.set(HW[k][0]*wR,HW[k][1]*hR,0).applyMatrix4(screen.matrixWorld).project(camera);P[k][0]=(pr.x*.5+.5)*vw;P[k][1]=(-pr.y*.5+.5)*vh}
+      var x0=P[0][0],y0=P[0][1],x1=P[1][0],y1=P[1][1],x2=P[2][0],y2=P[2][1],x3=P[3][0],y3=P[3][1];
+      var dx1=x1-x2,dx2=x3-x2,sx=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,sy=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1;
+      var g=(sx*dy2-dx2*sy)/den,h=(dx1*sy-sx*dy1)/den;
+      var a=x1-x0+g*x1,b=x3-x0+h*x3,d=y1-y0+g*y1,e=y3-y0+h*y3;
+      site.style.transform='matrix3d('+[a/sw,d/sw,0,g/sw,b/vh,e/vh,0,h/vh,0,0,1,0,x0,y0,0,1].join(',')+')';
+      site.style.opacity=on;site.style.visibility='visible';
+    }else{site.style.visibility='hidden'}
+    renderer.render(scene,camera);
+  }
+
+  var t0=0,running=false,ended=false,raf=0;
+  function frame(now){
+    if(!running)return;
+    if(!t0)t0=now;
+    var t=(now-t0)/1000;
+    if(t>=END){draw(END);finish();return}
+    draw(t);raf=requestAnimationFrame(frame);
+  }
+  function finish(){
+    ended=true;running=false;cancelAnimationFrame(raf);
+    root.classList.remove('js-intro');
+    site.style.transform=site.style.clipPath=site.style.opacity=site.style.visibility='';
+  }
+  function play(){
+    window.scrollTo(0,0);
+    root.classList.add('js-intro');
+    ended=false;t0=0;layout();draw(0);
+    if(!running){running=true;raf=requestAnimationFrame(frame)}
+  }
+  window.addEventListener('resize',function(){if(running)layout()});
+  document.getElementById('skip').addEventListener('click',function(){if(!ended)finish()});
+  document.getElementById('replay').addEventListener('click',play);
+  if(/[?&]still=/.test(location.search)){root.classList.add('js-intro');layout();window.__seek=function(t){layout();draw(t)};window.__finish=finish;return}
+  var pl=new Image();pl.onload=pl.onerror=play;pl.src='plate.jpg';
+})();
+</script>
+</body>
+</html>

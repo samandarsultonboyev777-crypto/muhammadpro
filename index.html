@@ -60,7 +60,7 @@ html{scrollbar-gutter:stable}
 </style>
 <div id="intro" aria-hidden="true"><div id="plate"></div></div><canvas id="stage" aria-hidden="true"></canvas><button id="skip" type="button">O'tkazib yuborish</button>
 <div id="gate"><div class="gate-mark">Muhammad<i>PRO</i></div><button id="enter" type="button"><em>Kirish</em><span>♪ ovoz bilan</span></button><button id="enter-mute" type="button">Ovozsiz kirish</button></div>
-<div id="outro"><div class="gate-mark">Muhammad<i>PRO</i></div><p>Bog'lanish uchun</p><a class="phone" href="tel:+998958886446">+998 95 888 64 46</a><button id="reopen" type="button">Qayta ochish</button></div>
+<div id="outro"><div class="gate-mark">Muhammad<i>PRO</i></div><p>Bog'lanish uchun</p><a class="phone" href="tel:+998958886446">+998 95 888 64 46</a><div class="actions" style="justify-content:center;margin-top:0"><a class="tg" href="https://t.me/+998958886446?text=Salom!%20Dizayn%20bo%27yicha%20buyurtma%20bermoqchi%20edim.">Telegram'da yozish</a><button id="reopen" type="button">Qayta ochish</button></div></div>
 <div id="cur" aria-hidden="true"></div>
 <button id="snd" type="button" aria-pressed="false">♪ Ovoz o'chiq</button>
 
@@ -245,7 +245,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:16px;fl
   <h2>Loyihangizni birga qilamiz</h2>
   <p>Narxlar kelishilgan holda. Qo'ng'iroq qiling yoki yozing:</p>
   <a class="phone" href="tel:+998958886446">+998 95 888 64 46</a>
-  <div class="actions"><a class="tg" href="https://t.me/+998958886446?text=Salom!%20Dizayn%20bo%27yicha%20buyurtma%20bermoqchi%20edim.">Telegram'da yozish</a><button id="close-lid" type="button">Noutbukni yopish</button></div>
+  <div class="actions"><a class="tg" href="https://t.me/+998958886446?text=Salom!%20Dizayn%20bo%27yicha%20buyurtma%20bermoqchi%20edim.">Telegram'da yozish</a></div>
   <footer><span>© 2026 MuhammadPRO</span><button id="replay" type="button">Introni qayta ko'rish</button></footer>
 </div></section>
 
@@ -370,7 +370,7 @@ footer{padding:20px 0 28px;font-size:12px}
   "Loyihangizni birga qilamiz":"Сделаем ваш проект вместе","Narxlar kelishilgan holda. Qo'ng'iroq qiling yoki yozing:":"Цены договорные. Позвоните или напишите:",
   "Telegram'da yozish":"Написать в Telegram","Noutbukni yopish":"Закрыть ноутбук","Introni qayta ko'rish":"Посмотреть интро снова","O'tkazib yuborish":"Пропустить",
   "Kirish":"Войти","♪ ovoz bilan":"♪ со звуком","Ovozsiz kirish":"Войти без звука","Bog'lanish uchun":"Для связи","Qayta ochish":"Открыть снова"};
-  [].forEach.call(document.querySelectorAll("nav a,.eyebrow,.hero p,.cta span,.me-card span,.me-card small,.mq-label,.chip,.work small,.plan b,.plan span,#narxlar h2,.contact h2,.contact p,.tg,#close-lid,#replay,#skip,#enter em,#enter span,#enter-mute,#outro p,#reopen"),function(e){var r=T[e.textContent.trim()];if(r&&!e.hasAttribute('data-ru'))e.setAttribute('data-ru',r)});
+  [].forEach.call(document.querySelectorAll("nav a,.eyebrow,.hero p,.cta span,.me-card span,.me-card small,.mq-label,.chip,.work small,.plan b,.plan span,#narxlar h2,.contact h2,.contact p,.tg,#replay,#skip,#enter em,#enter span,#enter-mute,#outro p,#reopen"),function(e){var r=T[e.textContent.trim()];if(r&&!e.hasAttribute('data-ru'))e.setAttribute('data-ru',r)});
   var langBtn=document.getElementById('lang');
   function setLang(l){root.lang=l;[].forEach.call(document.querySelectorAll('[data-ru]'),function(e){if(e.dataset.uz==null)e.dataset.uz=e.innerHTML;e.innerHTML=l==='ru'?e.dataset.ru:e.dataset.uz});langBtn.textContent=l==='ru'?'UZ':'RU';if(window.__snd)window.__snd();try{localStorage.setItem('mp-lang',l)}catch(e){}}
   langBtn.addEventListener('click',function(){setLang(root.lang==='ru'?'uz':'ru')});
@@ -628,7 +628,14 @@ footer{padding:20px 0 28px;font-size:12px}
     ended=false;t0=0;layout();draw(END,performance.now()/1000);state='out';raf=requestAnimationFrame(frame);
     if(ac&&!muted)audioOutro();
   }
-  document.getElementById('close-lid').addEventListener('click',outro);
+  // Sahifa oxiriga yetib, biroz turilsa noutbuk o'zi yopiladi
+  var endTimer=0;
+  function atEnd(){return window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4}
+  window.addEventListener('scroll',function(){
+    clearTimeout(endTimer);
+    if(state!=='off'||!atEnd()||document.getElementById('lb').classList.contains('on'))return;
+    endTimer=setTimeout(function(){if(state==='off'&&atEnd()&&!document.getElementById('lb').classList.contains('on'))outro()},1800);
+  },{passive:true});
   document.getElementById('reopen').addEventListener('click',function(){setup(false);start(!!ac&&!muted)});
   document.getElementById('replay').addEventListener('click',function(){setup(false);start(!!ac&&!muted)});
   if(/[?&]still=/.test(location.search)){root.classList.add('js-intro');root.classList.add('js-gate');layout();window.__seek=function(t){if(t>0)root.classList.remove('js-gate');layout();draw(t,t+3)};window.__finish=finish;window.__outro=outro;return}

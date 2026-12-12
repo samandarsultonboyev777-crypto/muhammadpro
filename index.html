@@ -460,7 +460,9 @@ footer{padding:20px 0 28px;font-size:12px}
   screen.rotation.x=Math.PI/2;screen.position.set(0,-.003,LD/2+.01);hinge.add(screen);
   // Ekrandagi "teshik": shu joydan haqiqiy sahifaning o'zi ko'rinadi
   var hole=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0,blending:THREE.NoBlending,depthWrite:false,toneMapped:false}));
-  hole.position.z=.0006;hole.renderOrder=5;screen.add(hole);
+  hole.position.z=.0006;hole.renderOrder=5;hole.visible=false;screen.add(hole);
+  var shade=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:1,depthWrite:false,toneMapped:false}));
+  shade.position.z=.0009;shade.renderOrder=5.5;shade.visible=false;screen.add(shade);
   var glass=new THREE.Mesh(new THREE.PlaneGeometry(SW,SH),new THREE.MeshStandardMaterial({color:0x000000,metalness:0,roughness:.05,transparent:true,opacity:.1,envMapIntensity:1.4,depthWrite:false}));
   glass.position.z=.0012;glass.renderOrder=6;screen.add(glass);
   var INK=new THREE.Color(0x070b09).convertSRGBToLinear();
@@ -494,7 +496,7 @@ footer{padding:20px 0 28px;font-size:12px}
     d0=W*vh/(2*th*.345*pw);offY=.1*vh;
     pA.set(0,Math.sin(ELEV),Math.cos(ELEV)).multiplyScalar(d0).add(C);
     if(sw/vh>=SW/SH){wR=SW;hR=SW*vh/sw}else{hR=SH;wR=SH*sw/vh}
-    hole.scale.set(wR,hR,1);
+    hole.scale.set(wR,hR,1);shade.scale.set(wR,hR,1);
     var keep=hinge.rotation.x;hinge.rotation.x=OPEN;scene.updateMatrixWorld(true);
     screen.getWorldPosition(tEnd);nrm.set(0,0,1).transformDirection(screen.matrixWorld);
     hinge.rotation.x=keep;
@@ -535,8 +537,8 @@ footer{padding:20px 0 28px;font-size:12px}
       var g=(sx*dy2-dx2*sy)/den,h=(dx1*sy-sx*dy1)/den;
       var a=x1-x0+g*x1,b=x3-x0+h*x3,d=y1-y0+g*y1,e=y3-y0+h*y3;
       site.style.transform='matrix3d('+[a/sw,d/sw,0,g/sw,b/vh,e/vh,0,h/vh,0,0,1,0,x0,y0,0,1].join(',')+')'+(scY?' translateY('+(-scY)+'px)':'');
-      site.style.opacity=on;site.style.visibility='visible';
-    }else{site.style.visibility='hidden'}
+      site.style.opacity=1;site.style.visibility='visible';hole.visible=true;shade.visible=on<1;shade.material.opacity=1-on;
+    }else{site.style.visibility='hidden';hole.visible=false;shade.visible=false}
     renderer.render(scene,camera);
   }
 
@@ -596,7 +598,7 @@ footer{padding:20px 0 28px;font-size:12px}
     if(state==='off')return;
     var ck=now/1000;
     if(state==='idle'){draw(0,ck)}
-    else if(state==='out'){if(!t0)t0=now;var tr=END-(now-t0)/1000*1.2;if(tr<=0){draw(0,ck);state='idle';root.classList.remove('js-out');root.classList.add('js-outro')}else draw(tr,ck)}
+    else if(state==='out'){if(!t0)t0=now;var tr=END-(now-t0)/1000*2.1;if(tr<=0){draw(0,ck);state='idle';root.classList.remove('js-out');root.classList.add('js-outro')}else draw(tr,ck)}
     else{if(!t0)t0=now;var t=(now-t0)/1000;if(t>=END){draw(END,ck);finish();return}draw(t,ck)}
     raf=requestAnimationFrame(frame);
   }
@@ -630,11 +632,11 @@ footer{padding:20px 0 28px;font-size:12px}
   }
   // Sahifa oxiriga yetib, biroz turilsa noutbuk o'zi yopiladi
   var endTimer=0;
-  function atEnd(){return window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4}
+  function atEnd(){return window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-40}
   window.addEventListener('scroll',function(){
     clearTimeout(endTimer);
     if(state!=='off'||!atEnd()||document.getElementById('lb').classList.contains('on'))return;
-    endTimer=setTimeout(function(){if(state==='off'&&atEnd()&&!document.getElementById('lb').classList.contains('on'))outro()},1800);
+    endTimer=setTimeout(function(){if(state==='off'&&atEnd()&&!document.getElementById('lb').classList.contains('on'))outro()},250);
   },{passive:true});
   document.getElementById('reopen').addEventListener('click',function(){setup(false);start(!!ac&&!muted)});
   document.getElementById('replay').addEventListener('click',function(){setup(false);start(!!ac&&!muted)});
